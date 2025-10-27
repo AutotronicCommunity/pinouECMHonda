@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pin Out ECM Honda</title>
+    <style>
+        /* General Styling */
+        body {
+            background-color: #2c2c2c;
+            color: #f0f0f0;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 20px;
+            font-size: 14px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            border: 2px solid #555;
+            padding: 15px;
+            background-color: #3a3a3a;
+            border-radius: 8px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #555;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #fff;
+            background-color: #e60000;
+            padding: 5px 10px;
+            border: 2px solid #fff;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+        .title {
+            font-size: 1.6em;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-align: center;
+            flex-grow: 1;
+        }
+        .legend {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            border: 1px solid #777;
+            padding: 5px 10px;
+            border-radius: 5px;
+            flex-wrap: wrap;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .color-box {
+            width: 15px;
+            height: 15px;
+            border: 1px solid #fff;
+        }
+        .red { background-color: #ff0000; }
+        .black { background-color: #000000; }
+        .yellow { background-color: #ffd700; }
+
+        /* Main Content Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 20px;
+        }
+
+        /* ECU Card Styling */
+        .ecu-card {
+            border: 2px solid #777;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #444;
+            display: flex;
+            gap: 15px;
+        }
+        .ecu-info {
+            flex-grow: 1;
+        }
+        .ecu-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #666;
+            padding-bottom: 5px;
+        }
+        .model-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.9em;
+            color: #ccc;
+        }
+        .model-list li {
+            margin-bottom: 3px;
+        }
+
+        /* Pin Connector Styling */
+        .pin-connector-wrapper {
+             align-self: flex-start; /* Prevent stretching */
+        }
+        .pin-connector {
+            border: 2px solid #999;
+            padding: 5px;
+            background-color: #222;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        .pin-grid {
+            display: grid;
+            gap: 2px;
+        }
+        .grid-39 {
+            grid-template-columns: repeat(13, 1fr);
+        }
+        .grid-33 {
+            grid-template-columns: repeat(11, 1fr);
+        }
+        .pin {
+            width: 22px;
+            height: 22px;
+            background-color: #fff;
+            color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.7em;
+            font-weight: bold;
+            border: 1px solid #555;
+            box-sizing: border-box;
+        }
+        .pin-12v { background-color: #ff0000; color: #fff; }
+        .pin-negatif { background-color: #000000; color: #fff; border-color: #fff;}
+        .pin-kline { background-color: #ffd700; color: #000; }
+
+        /* Note and Footer */
+        .note {
+            border: 2px solid #777;
+            background-color: #444;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .note h4 {
+            margin: 0 0 10px 0;
+            color: #ffd700;
+        }
+        .note p {
+            margin: 0;
+            line-height: 1.6;
+        }
+        footer {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #aaa;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+         @media (max-width: 576px) {
+            .ecu-card {
+                flex-direction: column;
+            }
+            .pin {
+                width: 20px;
+                height: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">SMK GAJAH MADA BANYUWANGI</div>
+        <div class="title">PIN OUT ECM HONDA</div>
+        <div class="legend">
+            <div class="legend-item"><div class="color-box red"></div> Merah 12 volt</div>
+            <div class="legend-item"><div class="color-box black"></div> Hitam negatif</div>
+            <div class="legend-item"><div class="color-box yellow"></div> Kuning k-line</div>
+        </div>
+    </header>
+
+    <main class="grid-container">
+        <!-- Card 1: Vario 125/160 -->
+        <div class="ecu-card">
+            <div class="pin-connector-wrapper">
+                <div class="ecu-title">39 PIN ECM VARIO 125/160</div>
+                <div class="pin-connector">
+                    <div class="pin-grid grid-39">
+                        <script>
+                            const pins1 = { 4: 'pin-negatif', 6: 'pin-12v', 18: 'pin-kline' };
+                            for (let i = 1; i <= 39; i++) { document.write(`<div class="pin ${pins1[i] || ''}">${i}</div>`); }
+                        </script>
+                    </div>
+                </div>
+            </div>
+            <div class="ecu-info">
+                <ul class="model-list">
+                    <li>K2VG-N32</li><li>K2VG-N42</li><li>K2VG-N11</li><li>K2SA-N01</li><li>K2SA-N02</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 2: all keihin kecil -->
+        <div class="ecu-card">
+            <div class="pin-connector-wrapper">
+                <div class="ecu-title">33 PIN ECM ALL KEIHIN TIPE 1</div>
+                <div class="pin-connector">
+                    <div class="pin-grid grid-33">
+                        <script>
+                            const pins2 = { 1: 'pin-12v', 2: 'pin-negatif', 30: 'pin-kline' };
+                            for (let i = 1; i <= 33; i++) { document.write(`<div class="pin ${pins2[i] || ''}">${i}</div>`); }
+                        </script>
+                    </div>
+                </div>
+            </div>
+            <div class="ecu-info">
+                <ul class="model-list">
+                    <li>REVO FI</li><li>BLADE FI</li><li>BEAT FI</li><li>VARIO 110 FI</li><li>SUPRA X 125 FI</li><li>VERSA FI</li><li>CRF</li><li>CB150R</li><li>MEGA PRO FI</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 3: beat nuw k1a/genio koj -->
+        <div class="ecu-card">
+            <div class="pin-connector-wrapper">
+                <div class="ecu-title">39 PIN ECM BEAT NEW K1A/GENIO K0J</div>
+                <div class="pin-connector">
+                    <div class="pin-grid grid-39">
+                        <script>
+                            const pins3 = { 10: 'pin-12v', 27: 'pin-kline', 36: 'pin-negatif', 37: 'pin-kline' };
+                            for (let i = 1; i <= 39; i++) { document.write(`<div class="pin ${pins3[i] || ''}">${i}</div>`); }
+                        </script>
+                    </div>
+                </div>
+            </div>
+            <div class="ecu-info">
+                <ul class="model-list">
+                    <li>K1AA-N01</li><li>K1AA-N02</li><li>K1AA-N03</li><li>K1AA-N13</li><li>K0J-N01</li><li>K0J-N71</li><li>K0J-N11</li><li>K0J-N61</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 4: shindegen PCX/ADV 150 -->
+        <div class="ecu-card">
+            <div class="pin-connector-wrapper">
+                <div class="ecu-title">33 PIN ECM SHINDENGEN</div>
+                <div class="pin-connector">
+                    <div class="pin-grid grid-33">
+                        <script>
+                            const pins4 = { 28: 'pin-kline', 31: 'pin-12v', 32: 'pin-negatif' };
+                            for (let i = 1; i <= 33; i++) { document.write(`<div class="pin ${pins4[i] || ''}">${i}</div>`); }
+                        </script>
+                    </div>
+                </div>
+            </div>
+            <div class="ecu-info">
+                 <div class="ecu-title" style="visibility:hidden;">placeholder</div>
+                <ul class="model-list"><li>PCX 150</li><li>ADV 150</li></ul>
+            </div>
+        </div>
+
+        <!-- Card 5: scoopy, pcx/adv160 -->
+        <div class="ecu-card">
+            <div class="pin-connector-wrapper">
+                <div class="ecu-title">39 PIN ECM SCOOPY,PCX/ADV 160</div>
+                <div class="pin-connector">
+                     <div class="pin-grid grid-39">
+                         <script>
+                            const pins5 = { 10: 'pin-12v', 14: 'pin-kline', 36: 'pin-negatif', 37: 'pin-kline' };
+                            for (let i = 1; i <= 39; i++) { document.write(`<div class="pin ${pins5[i] || ''}">${i}</div>`); }
+                        </script>
+                    </div>
+                </div>
+            </div>
+            <div class="ecu-info">
+                <ul class="model-list">
+                    <li>K2F-N11</li><li>K2F-N91</li><li>K2F-N81</li><li>K2F-NC1</li><li>K1ZG-N21</li><li>K1ZG-N41</li><li>K1ZG-N31</li><li>K1ZG-N51</li><li>K0W-NA1</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 6: kheihin besar -->
+        <div class="ecu-card">
+            <div class="pin-connector-wrapper">
+                <div class="ecu-title">33 PIN ECM KEIHIN TIPE 2</div>
+                <div class="pin-connector">
+                    <div class="pin-grid grid-33">
+                        <script>
+                            const pins6 = { 8: 'pin-12v', 9: 'pin-negatif', 31: 'pin-kline', 32: 'pin-kline' };
+                            for (let i = 1; i <= 33; i++) { document.write(`<div class="pin ${pins6[i] || ''}">${i}</div>`); }
+                        </script>
+                    </div>
+                </div>
+            </div>
+            <div class="ecu-info">
+                <ul class="model-list">
+                    <li>BEAT ESP-K25G-601</li><li>BEAT ESP-K25G-611</li><li>BEAT ESP-K81A-N02</li><li>BEAT SREET-K81A-N52</li><li>BEAT ESP-K81A-N12</li><li>SCOOPY ESP-K93-N01</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 7: shindegen Vario 125 KZR -->
+        <div class="ecu-card">
+            <div class="pin-connector-wrapper">
+                <div class="ecu-title">33 PIN ECM SHINDENGEN</div>
+                <div class="pin-connector">
+                    <div class="pin-grid grid-33">
+                        <script>
+                            const pins7 = { 4: 'pin-12v', 21: 'pin-negatif', 29: 'pin-kline' };
+                            for (let i = 1; i <= 33; i++) { document.write(`<div class="pin ${pins7[i] || ''}">${i}</div>`); }
+                        </script>
+                    </div>
+                </div>
+            </div>
+            <div class="ecu-info">
+                <div class="ecu-title">Vario 125 KZR</div>
+                <ul class="model-list">
+                    <li>KZRA-601</li><li>KZRA-651</li><li>KZRA-811</li><li>KZRA-B31</li><li>KZRA-B21</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 8: shindegen Vario 125/150 -->
+        <div class="ecu-card">
+            <div class="pin-connector-wrapper">
+                <div class="ecu-title">33 PIN ECM SHINDENGEN</div>
+                <div class="pin-connector">
+                    <div class="pin-grid grid-33">
+                        <script>
+                            const pins8 = { 14: 'pin-kline', 27: 'pin-12v', 28: 'pin-negatif' };
+                            for (let i = 1; i <= 33; i++) { document.write(`<div class="pin ${pins8[i] || ''}">${i}</div>`); }
+                        </script>
+                    </div>
+                </div>
+            </div>
+            <div class="ecu-info">
+                <div class="ecu-title">Vario 125/150</div>
+                <ul class="model-list">
+                    <li>K59J-A71</li><li>K60R-B61</li><li>K60R-B71</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 9: Note -->
+        <div class="note">
+            <h4>KETERANGAN</h4>
+            <p>
+               
+            </p>
+        </div>
+        
+        <!-- Card 10: shindegen Vario 125/150 (Last one) -->
+         <div class="ecu-card">
+            <div class="pin-connector-wrapper">
+                <div class="ecu-title">33 PIN ECM SHINDENGEN</div>
+                <div class="pin-connector">
+                    <div class="pin-grid grid-33">
+                        <script>
+                            const pins9 = { 15: 'pin-negatif', 18: 'pin-kline', 27: 'pin-12v' };
+                            for (let i = 1; i <= 33; i++) { document.write(`<div class="pin ${pins9[i] || ''}">${i}</div>`); }
+                        </script>
+                    </div>
+                </div>
+            </div>
+            <div class="ecu-info">
+                <div class="ecu-title">Vario 125/150</div>
+                <ul class="model-list">
+                    <li>K59A-A01</li><li>K59A-A11</li><li>K59F-A01</li><li>K60K-B21</li><li>K60K-B51</li><li>K60A-B01</li><li>K60A-B11</li>
+                </ul>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        SMK GAJAH MADA BANYUWANGI
+    </footer>
+</div>
+</body>
+</html>
